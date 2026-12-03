@@ -71,7 +71,7 @@ public:
   bool read_ver_depth( int *version, int *depth);
   uint8_t* read_frame( int n_img_sum = 1);
   int bytes_in_frames( int n_frames); 
-  bool extract_sums( uint8_t* raw, int n_frames, uint32_t* sums, uint32_t* sum_sq);
+  bool extract_sums( uint8_t* raw, int n_frames, uint32_t* sums, uint32_t* sum_sq, size_t sums_size);
   double calc_bfi( int n_frames, uint32_t* sums, uint32_t* sum_sq);
 };
 

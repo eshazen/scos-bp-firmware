@@ -92,9 +92,9 @@ int main( int argc, char *argv[]) {
   }
   
   uint8_t* big_buf = (uint8_t *)calloc( mira.bytes_in_frames( num_frames), 1);
-  uint32_t* sums = (uint32_t *)calloc( MiraImage::N_TILES*num_frames, sizeof(uint32_t));
-  uint32_t* sum_sq = (uint32_t *)calloc( MiraImage::N_TILES*num_frames, sizeof(uint32_t));
-  
+  const size_t sums_size = MiraImage::N_TILES*num_frames * sizeof(uint32_t);
+  uint32_t* sums = (uint32_t *)calloc( sums_size, 1);
+  uint32_t* sum_sq = (uint32_t *)calloc( sums_size, 1);
 
   mira.read_ver_depth( &ver, &depth); // get FW version and bit depth
   printf("Version = %d  bit depth = %d\n", ver, depth);
@@ -123,8 +123,11 @@ int main( int argc, char *argv[]) {
     if( debug)
       printf("Loop %d\n", nloop);
 
-    mira.spi.spi_read_frames( big_buf, mira.bytes_in_frames( num_frames));
-    if( !mira.extract_sums( big_buf, num_frames, sums, sum_sq)) {
+    if( !mira.spi.spi_read_frames( big_buf, mira.bytes_in_frames( num_frames))) {
+      printf("error in spi_read_frames()\n");
+      exit(1);
+    }
+    if( !mira.extract_sums( big_buf, num_frames, sums, sum_sq, sums_size)) {
       printf("error in extract_sums\n");
       exit(1);
     }

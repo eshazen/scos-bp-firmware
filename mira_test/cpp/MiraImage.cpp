@@ -108,8 +108,10 @@ int MiraImage::bytes_in_frames( int n_frames) {
 // process raw data, extract sums into two arrays
 // return true if OK, false if error (usually missing header)
 //
-bool MiraImage::extract_sums( uint8_t* raw, int n_frames, uint32_t* sums, uint32_t* sum_sq) {
+bool MiraImage::extract_sums( uint8_t* raw, int n_frames, uint32_t* sums, uint32_t* sum_sq, size_t sums_size) {
   uint32_t* raw32 = (uint32_t *)raw;
+  uint32_t* p_sums = sums;
+  uint32_t* p_sq = sum_sq;
   for( int i=0; i<n_frames; i++) {
     if( raw32[0] != 0xfffeL || raw32[1] != 0xffffL) {
       printf("MiraImage::extract_sums error.  Expected header, saw %x, %x\n", raw32[0], raw32[1]);
@@ -118,9 +120,13 @@ bool MiraImage::extract_sums( uint8_t* raw, int n_frames, uint32_t* sums, uint32
     }
     raw32 += 2;
     for( int k=0; k<MiraImage::N_TILES; k++) {
-      sums[k] = raw32[0];
-      sum_sq[k] = raw32[1];
+      *p_sums++ = raw32[0];
+      *p_sq++ = raw32[1];
       raw32 += 2;
+      if( (p_sums-sums) > sums_size) {
+	printf("ERROR in MiraImage::extract_sums() - sum array overflow\n");
+	return false;
+      }
     }
   }
   return true;
