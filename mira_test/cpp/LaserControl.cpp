@@ -47,6 +47,9 @@ int main( int argc, char *argv[]) {
 	  set_led = true;
 	  break;
 	}
+      } else {
+	printf("Error:  unknown argument %s\n", argv[i]);
+	exit(1);
       }
     }
   } else {
