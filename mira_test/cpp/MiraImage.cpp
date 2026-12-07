@@ -143,38 +143,44 @@ void printn( double* v, int n) {
 // calculate BFI from a set of sums
 // translated more or less literally from Bernhard's python
 //
-double MiraImage::calc_bfi( int n_frames, uint32_t* sums, uint32_t* sum_sq) {
+void MiraImage::calc_bfi( double* bfi, int n_frames, uint32_t* sums, uint32_t* sum_sq) {
 
-//  # Calculate statistics
-//
-//  mean_I_array = pix_sum_array / N_PIX
-//
-  double mean_I_array[N_TILES];
-  for( int i=0; i<N_TILES; i++) 
-    mean_I_array[i] = (double)sums[i] / N_PIX;
-  //
-  //  var_I_array = pix_sq_sum_array / N_PIX - mean_I_array ** 2
-  //
-  double var_I_array[N_TILES];
-  for( int i=0; i<N_TILES; i++) 
-    var_I_array[i] = (double)sum_sq[i] / N_PIX - mean_I_array[i]*mean_I_array[i];
-  //
-  //  var_shot_array = mean_I_array * GAIN
-  //
-  double var_shot_array[N_TILES];
-  for( int i=0; i<N_TILES; i++) 
-    var_shot_array[i] = mean_I_array[i] * GAIN;
-  //
-  //  K2_f_array = (var_I_array - VAR_DIGI - var_shot_array - VAR_READ) / (mean_I_array ** 2)
-  //
-  double K2_f_array[N_TILES];
-  for( int i=0; i<N_TILES; i++) 
-    K2_f_array[i] = (var_I_array[i] - VAR_DIGI - var_shot_array[i] - VAR_READ) / (mean_I_array[i]*mean_I_array[i]);
-  //
-  //  result = 1/np.mean(K2_f_array)
-  //
-  double ksum = 0.;
-  for( int i=0; i<N_TILES; i++)
-    ksum += K2_f_array[i];
-  return 1.0 / (ksum / N_TILES);
+  double* bp = bfi;
+
+  for( int f=0; f<n_frames; f++) {
+
+    //  # Calculate statistics
+    //
+    //  mean_I_array = pix_sum_array / N_PIX
+    //
+    double mean_I_array[N_TILES];
+    for( int i=0; i<N_TILES; i++) 
+      mean_I_array[i] = (double)sums[i+f*N_TILES] / N_PIX;
+    //
+    //  var_I_array = pix_sq_sum_array / N_PIX - mean_I_array ** 2
+    //
+    double var_I_array[N_TILES];
+    for( int i=0; i<N_TILES; i++) 
+      var_I_array[i] = (double)sum_sq[i+f*N_TILES] / N_PIX - mean_I_array[i]*mean_I_array[i];
+    //
+    //  var_shot_array = mean_I_array * GAIN
+    //
+    double var_shot_array[N_TILES];
+    for( int i=0; i<N_TILES; i++) 
+      var_shot_array[i] = mean_I_array[i] * GAIN;
+    //
+    //  K2_f_array = (var_I_array - VAR_DIGI - var_shot_array - VAR_READ) / (mean_I_array ** 2)
+    //
+    double K2_f_array[N_TILES];
+    for( int i=0; i<N_TILES; i++) 
+      K2_f_array[i] = (var_I_array[i] - VAR_DIGI - var_shot_array[i] - VAR_READ) / (mean_I_array[i]*mean_I_array[i]);
+    //
+    //  result = 1/np.mean(K2_f_array)
+    //
+    double ksum = 0.;
+    for( int i=0; i<N_TILES; i++)
+      ksum += K2_f_array[i];
+    *bp++ = 1.0 / (ksum / N_TILES);
+
+  }
 }

@@ -8,6 +8,8 @@ the BFI float to a binary file.  Still the data doesn't look correct.
 Make a new python script `eric_dump2.py` and companion `read_eric_dump.c`
 in the python folder.
 
+Meanwhile, 
+
 **2026-12-03** E. Hazen
 
 Working on adding data dump for Ariane.  She would like the sums,

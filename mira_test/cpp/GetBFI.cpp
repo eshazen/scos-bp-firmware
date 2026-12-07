@@ -95,6 +95,7 @@ int main( int argc, char *argv[]) {
   const size_t sums_size = MiraImage::N_TILES*num_frames * sizeof(uint32_t);
   uint32_t* sums = (uint32_t *)calloc( sums_size, 1);
   uint32_t* sum_sq = (uint32_t *)calloc( sums_size, 1);
+  double* bfi_buf = (double *)calloc( num_frames, sizeof(double));
 
   mira.read_ver_depth( &ver, &depth); // get FW version and bit depth
   printf("Version = %d  bit depth = %d\n", ver, depth);
@@ -152,11 +153,13 @@ int main( int argc, char *argv[]) {
     }
 
     if( calc_bfi) {
-      double bfi = mira.calc_bfi( num_frames, sums, sum_sq);
-      if( show_plot)
-	plot( bfi);
-      else {
-	printf("%lf\n", bfi);
+      mira.calc_bfi( bfi_buf, num_frames, sums, sum_sq);
+      if( show_plot) {
+	for( int i=0; i<num_frames; i++)
+	  plot( bfi_buf[i]);
+      } else {
+	for( int i=0; i<num_frames; i++)
+	  printf("%lf\n", bfi_buf[i]);
 	fflush( stdout);
       }
     }
