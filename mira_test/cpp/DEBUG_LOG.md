@@ -1,5 +1,13 @@
 # Debugging log
 
+**2026-12-07** E. Hazen
+
+In principle the bug is fixed.  Mod to write the sums and
+the BFI float to a binary file.  Still the data doesn't look correct.
+
+Make a new python script `eric_dump2.py` and companion `read_eric_dump.c`
+in the python folder.
+
 **2026-12-03** E. Hazen
 
 Working on adding data dump for Ariane.  She would like the sums,

@@ -143,6 +143,13 @@ int main( int argc, char *argv[]) {
 	}
       }
     }
+    if( output_file) {
+      if( fwrite( sums, 1, sums_size, fp) != sums_size ||
+	  fwrite( sum_sq, 1, sums_size, fp) != sums_size) {
+	printf("error writing sums to file %s\n", output_file);
+	exit(1);
+      }
+    }
 
     if( calc_bfi) {
       double bfi = mira.calc_bfi( num_frames, sums, sum_sq);

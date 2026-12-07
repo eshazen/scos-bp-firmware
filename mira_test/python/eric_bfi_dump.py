@@ -24,10 +24,10 @@ rxtx_buf = np.zeros(8196, dtype=np.uint8)
 spi.writebytes2([0, 0, 0]) # flush cfg fsm
 
 # N_FRAMES_TO_DISP = 1200
-N_FRAMES_TO_DISP = 2
+N_FRAMES_TO_DISP = 10
 FRAME_RATE = 240
-# N_FRAMES_PER_XFER = 24
-N_FRAMES_PER_XFER = 1
+N_FRAMES_PER_XFER = 24
+# N_FRAMES_PER_XFER = 1
 TILE_SIZE = [64, 60]
 FRAME_SIZE = [1600, 480]
 
@@ -90,7 +90,7 @@ def update():
                 print(f' header error 0x{header[0]:08x} 0x{header[1]:08x}')
                 result = np.nan
             else:
-                bfile.write( rawdat_bytes)
+#                bfile.write( rawdat_bytes)
 
                # Extract pixel sum and sum of squares
                 indices_sum = np.arange(0, 2 * N_TILES, 2) + 2 + iframe * (2 * N_TILES + 2)
